@@ -1,132 +1,459 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>نادر فهد العتيبي</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تاريخ الثعالية | المحاني | نادر فهد العتيبي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap');
 
-    body {
-      background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0f172a 100%);
-      color: #f0f6fc;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
+        :root {
+            --primary: #7c4d25;      /* بني تراثي غامق */
+            --secondary: #d4a373;    /* رملي ذهبي */
+            --dark: #1c1714;         /* داكن فخم */
+            --light: #faf6f0;        /* خلفية عاجية دافئة */
+            --card-bg: #ffffff;
+            --text: #332c27;
+            --accent: #a66e38;
+        }
 
-    .card {
-      background: rgba(22, 27, 34, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      padding: 36px 24px;
-      max-width: 420px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(10px);
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    .avatar {
-      width: 96px;
-      height: 96px;
-      margin: 0 auto 18px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #3b82f6, #06b6d4);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 38px;
-      font-weight: bold;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
-    }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--light);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
 
-    h1 {
-      font-size: 26px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      letter-spacing: 0.5px;
-    }
+        /* شريط التنقل */
+        header {
+            background-color: var(--dark);
+            color: var(--light);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+        }
 
-    .bio {
-      color: #9ca3af;
-      font-size: 15px;
-      line-height: 1.6;
-      margin-bottom: 28px;
-    }
+        .logo {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+        }
 
-    .links {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 24px;
-    }
+        .menu-btn {
+            background: none;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+            padding: 0.4rem 0.9rem;
+            border-radius: 6px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-    .link-btn {
-      display: block;
-      text-decoration: none;
-      color: #f0f6fc;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 14px 18px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      transition: all 0.25s ease;
-    }
+        .menu-btn:hover {
+            background: var(--secondary);
+            color: var(--dark);
+        }
 
-    .link-btn:hover {
-      background: #2563eb;
-      border-color: #3b82f6;
-      transform: translateY(-2px);
-    }
+        nav {
+            background-color: #261f1a;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            text-align: center;
+        }
 
-    .link-btn.primary {
-      background: linear-gradient(90deg, #2563eb, #0284c7);
-      border: none;
-    }
+        nav.open {
+            max-height: 360px;
+        }
 
-    .link-btn.primary:hover {
-      opacity: 0.92;
-    }
+        nav a {
+            display: block;
+            color: var(--light);
+            text-decoration: none;
+            padding: 0.9rem;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+            transition: 0.3s;
+        }
 
-    footer {
-      color: #6b7280;
-      font-size: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      padding-top: 16px;
-    }
-  </style>
+        nav a:hover {
+            background-color: var(--primary);
+        }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            background: linear-gradient(rgba(28, 23, 20, 0.8), rgba(28, 23, 20, 0.88)),
+                        radial-gradient(circle at center, #5c3d22 0%, #1c1714 100%);
+            color: var(--light);
+            text-align: center;
+            padding: 5rem 1.5rem;
+            border-bottom: 4px solid var(--secondary);
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto 2rem;
+            font-size: 1.15rem;
+            color: #e6ddd3;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: var(--dark);
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .hero-btn:hover {
+            background-color: #e5b887;
+            transform: translateY(-2px);
+        }
+
+        /* الحاوية */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 3rem 1.5rem;
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 75px;
+            height: 3px;
+            background: var(--secondary);
+            margin: 0.6rem auto 0;
+        }
+
+        /* أزرار التصفية */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--secondary);
+            color: var(--primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* البطاقات */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 1.8rem;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        .card h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.45rem;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+        }
+
+        /* الخط الزمني التفاعلي */
+        .timeline {
+            border-right: 3px solid var(--secondary);
+            padding-right: 1.8rem;
+            margin-top: 1rem;
+        }
+
+        .timeline-item {
+            background: var(--card-bg);
+            padding: 1.4rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .timeline-item::before {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: var(--primary);
+            border: 3px solid var(--light);
+            border-radius: 50%;
+            position: absolute;
+            right: -2.4rem;
+            top: 1.6rem;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary);
+            font-size: 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timeline-badge {
+            font-size: 0.85rem;
+            background: #f0e6d8;
+            color: var(--primary);
+            padding: 0.2rem 0.7rem;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+        }
+
+        .timeline-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+            color: #4f463f;
+        }
+
+        .timeline-item.active .timeline-details {
+            max-height: 300px;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px dashed var(--secondary);
+        }
+
+        /* قسم الملاحظة / التوثيق */
+        .note-box {
+            background: #f4ebe0;
+            border-right: 4px solid var(--accent);
+            padding: 1.2rem 1.5rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--dark);
+            color: #cbbba9;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+            font-size: 0.95rem;
+        }
+
+        footer span {
+            color: var(--secondary);
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 { font-size: 2.2rem; }
+        }
+    </style>
 </head>
 <body>
 
-  <main class="card">
-    <div class="avatar">ن</div>
-    <h1>نادر فهد العتيبي</h1>
-    <p class="bio">
-      مرحباً بكم في صفحتي الشخصية على GitHub.<br>
-      أهلاً وسهلاً بالجميع.
-    </p>
+    <header>
+        <a href="#" class="logo">الثعالية | إرث المحاني</a>
+        <button class="menu-btn" onclick="toggleMenu()">القائمة ☰</button>
+    </header>
 
-    <div class="links">
-      <a href="https://github.com/nader14422020-glitch" class="link-btn primary" target="_blank">حسابي في GitHub</a>
-      <a href="#" class="link-btn">سناب شات</a>
-      <a href="#" class="link-btn">تيك توك</a>
-      <a href="#" class="link-btn">تواصل معي</a>
-    </div>
+    <nav id="dropdownNav">
+        <a href="#lineage" onclick="toggleMenu()">النسب والجذور (ثعلي)</a>
+        <a href="#mahani" onclick="toggleMenu()">تأسيس وفتح المحاني</a>
+        <a href="#timeline" onclick="toggleMenu()">الخط الزمني الشامل</a>
+        <a href="#heritage" onclick="toggleMenu()">البطولات والموروث</a>
+    </nav>
+
+    <section class="hero">
+        <h1>تاريخ الثعالية في المحاني</h1>
+        <p>منصة توثيقية تجمع سيرة الثعالية من عتيبة، منذ الجذور الأولى للجد المؤسس "ثعلي"، مروراً بنزولهم وفتحهم لمنطقة المحاني، وصولاً إلى حاضرهم المزدهر.</p>
+        <a href="#timeline" class="hero-btn">استعرض الخط الزمني</a>
+    </section>
+
+    <main class="container">
+        <!-- النسب والجذور -->
+        <section id="lineage">
+            <h2 class="section-title">النسب والجذور الأولى</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>أصل التسمية (ثعلي)</h3>
+                    <p>تُنسب قبيلة <strong>الثعالية</strong> إلى جدهم <strong>ثعلي</strong>، وهم من بطون <strong>الروقة</strong> من قبيلة <strong>عتيبة</strong> العريقة. وتوارث الأبناء عن جدهم قيم الفروسية، وحماية الديار، والنخوة العربية الأصيلة.</p>
+                </div>
+                <div class="card">
+                    <h3>الانتماء والديار</h3>
+                    <p>تُعد ديار الثعالية جزءاً أصيلاً من حاضرة وبادية شمال الطائف، حيث ارتبط اسمهم ارتباطاً وثيقاً بمنطقة <strong>المحاني</strong> وما حولها من أودية وشعاب ومناهل مياه.</p>
+                </div>
+                <div class="card">
+                    <h3>الفروع والترابط</h3>
+                    <p>يتفرع الثعالية إلى عدة أفخاذ وبطون يجمعها التكاتف الاجتماعي ووحدة الدار، وتواصلت أجيالهم في الحفاظ على صلة الرحم وتوثيق الأنساب والمآثر التاريخية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- فتح المحاني -->
+        <section id="mahani" style="margin-top: 4rem;">
+            <h2 class="section-title">استقرارهم وفتح المحاني</h2>
+            <div class="card">
+                <p>يُعد نزول <strong>الثعالية</strong> واستقرارهم في <strong>المحاني</strong> محطة مفصلية في تاريخهم وتاريخ شمال الطائف. فقد اختاروا هذا الموقع الاستراتيجي لخصوبة أوديته وموقعه الرابط بين طرق القوافل والمراعي، وأسسوا فيه حاضرةً عامرةً استمرت عبر الأجيال حتى أصبحت المحاني اليوم مركزاً إدارياً وحضرياً مهماً في منطقة مكة المكرمة.</p>
+            </div>
+        </section>
+
+        <!-- الخط الزمني -->
+        <section id="timeline" style="margin-top: 4rem;">
+            <h2 class="section-title">الخط الزمني لتاريخ الثعالية</h2>
+            
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterTimeline('all', this)">الكل</button>
+                <button class="filter-btn" onclick="filterTimeline('origins', this)">الجذور والتأسيس</button>
+                <button class="filter-btn" onclick="filterTimeline('mahani', this)">فتح المحاني</button>
+                <button class="filter-btn" onclick="filterTimeline('modern', this)">العصر الحديث</button>
+            </div>
+
+            <div class="timeline" id="timelineContainer">
+                <div class="timeline-item active" data-category="origins" onclick="toggleTimeline(this)">
+                    <h4><span><span class="timeline-badge">الجذور</span> ولادة ونشأة الجد (ثعلي)</span> <span>−</span></h4>
+                    <div class="timeline-details">
+                        تعود البداية إلى الجد المؤسس <strong>ثعلي</strong> الذي تنحدر منه ذرية الثعالية من الروقة من عتيبة. شكّلت تلك الحقبة نواة التحالفات والقيم الاجتماعية التي قام عليها مجتمع القبيلة عبر القرون.
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-category="origins" onclick="toggleTimeline(this)">
+                    <h4><span><span class="timeline-badge">الانتشار</span> تكوّن فروع الثعالية</span> <span>+</span></h4>
+                    <div class="timeline-details">
+                        مع تعاقب الأجيال، اتسعت ذرية ثعلي وتشكلت الفروع والأفخاذ المعروفة، وانتشرت في البوادي والمراعي بحثاً عن الكلأ وموارد المياه وحمايةً لمناطق نفوذهم.
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-category="mahani" onclick="toggleTimeline(this)">
+                    <h4><span><span class="timeline-badge">المحطة الكبرى</span> نزول وفتح المحاني</span> <span>+</span></h4>
+                    <div class="timeline-details">
+                        في مرحلة تاريخية بارزة، استقر الثعالية في منطقة المحاني شمال الطائف، فعمّروا آبارها ومزارعها، وجعلوها منطلقاً لحياتهم الاجتماعية ومقصدَ ضيافةٍ وتجارةٍ للقادمين من الحجاز ونجد.
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-category="modern" onclick="toggleTimeline(this)">
+                    <h4><span><span class="timeline-badge">التوحيد</span> العهد السعودي والاستقرار</span> <span>+</span></h4>
+                    <div class="timeline-details">
+                        مع توحيد المملكة العربية السعودية، شارك أبناء المنطقة في مسيرة الأمن والبناء، وتحولت المحاني إلى مركز إداري رسمي يضم المدارس والخدمات الصحية وشبكات الطرق.
+                    </div>
+                </div>
+
+                <div class="timeline-item" data-category="modern" onclick="toggleTimeline(this)">
+                    <h4><span><span class="timeline-badge">الحاضر</span> الثعالية اليوم (إلى عام 2026)</span> <span>+</span></h4>
+                    <div class="timeline-details">
+                        يواصل أبناء الثعالية اليوم مسيرة العطاء في مختلف المجالات العلمية والعسكرية والاجتماعية، مع تمسكهم بالهوية التاريخية للمحاني وتوثيق إرث الأجداد للأجيال القادمة.
+                    </div>
+                </div>
+            </div>
+
+            <div class="note-box">
+                <strong>💡 قابل للتخصيص والتوثيق:</strong> يمكنك تعديل النصوص داخل الكود لإضافة أسماء الأفخاذ، الفرسان، الشعراء، أو التواريخ الدقيقة التي ترويها المصادر والوثائق الخاصة بأسرتك، ليصبح الموقع أرشيفاً متكاملاً.
+            </div>
+        </section>
+
+        <!-- الموروث -->
+        <section id="heritage" style="margin-top: 4rem;">
+            <h2 class="section-title">الموروث الشعبي والشعر</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>القصائد والروايات</h3>
+                    <p>حفظ الشعر النبطي الكثير من مواقف الثعالية وأيامهم في المحاني وما حولها، وتُعد المجالس الشعبية والروايات الشفوية مصدراً حياً لتناقل هذه الأمجاد.</p>
+                </div>
+                <div class="card">
+                    <h3>الكرم وإكرام الضيف</h3>
+                    <p>عُرف أهل المحاني من الثعالية بحسن الاستقبال وإكرام الضيف، وهو إرث اجتماعي لا يزال حاضراً بقوة في المناسبات واللقاءات.</p>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-      &copy; 2026 نادر فهد العتيبي — جميع الحقوق محفوظة
+        <p>جميع الحقوق محفوظة &copy; 2026 | تصميم وتطوير: <span>نادر فهد العتيبي</span></p>
+        <p style="margin-top: 0.4rem; font-size: 0.85rem;">أرشيف رقمي لتاريخ الثعالية ومنطقة المحاني</p>
     </footer>
-  </main>
 
+    <script>
+        function toggleMenu() {
+            const nav = document.getElementById('dropdownNav');
+            nav.classList.toggle('open');
+        }
+
+        function toggleTimeline(element) {
+            element.classList.toggle('active');
+            const symbol = element.querySelector('h4 > span:last-child');
+            symbol.textContent = element.classList.contains('active') ? '−' : '+';
+        }
+
+        function filterTimeline(category, btn) {
+            // تحديث الزر النشط
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // تصفية العناصر
+            const items = document.querySelectorAll('.timeline-item');
+            items.forEach(item => {
+                if (category === 'all' || item.getAttribute('data-category') === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
 </body>
 </html>
