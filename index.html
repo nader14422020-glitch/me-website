@@ -79,7 +79,7 @@
         }
 
         nav.open {
-            max-height: 400px;
+            max-height: 520px;
         }
 
         nav a {
@@ -261,6 +261,113 @@
             border-radius: 12px;
         }
 
+        /* معارض الصور */
+        .gallery-intro {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 2rem;
+            color: #4f463f;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-grid.four-cols {
+            grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+        }
+
+        .gallery-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border: 1px solid rgba(212, 163, 115, 0.35);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            background-color: #e9e0d5;
+        }
+
+        .gallery-caption {
+            padding: 1rem 1.2rem;
+        }
+
+        .gallery-caption h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .gallery-caption p {
+            font-size: 0.92rem;
+            color: #5c5149;
+        }
+
+        /* نافذة تكبير الصورة */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 14, 12, 0.92);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 820px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 75vh;
+            border-radius: 10px;
+            border: 2px solid var(--secondary);
+        }
+
+        .lightbox-text {
+            color: #f4ebe0;
+            margin-top: 0.9rem;
+            font-size: 1.05rem;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 1.2rem;
+            left: 1.5rem;
+            background: var(--secondary);
+            color: var(--dark);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
         /* الخط الزمني التفاعلي */
         .timeline {
             border-right: 3px solid var(--secondary);
@@ -365,6 +472,8 @@
     <nav id="dropdownNav">
         <a href="#lineage" onclick="toggleMenu()">النسب والجذور (ثعلي)</a>
         <a href="#branches" onclick="toggleMenu()">فخوذ الثعالية</a>
+        <a href="#wadi-gallery" onclick="toggleMenu()">صور من وادي المحاني</a>
+        <a href="#mahani-gallery" onclick="toggleMenu()">صور من المحاني</a>
         <a href="#mahani" onclick="toggleMenu()">تأسيس وفتح المحاني</a>
         <a href="#timeline" onclick="toggleMenu()">الخط الزمني الشامل</a>
         <a href="#heritage" onclick="toggleMenu()">الموروث الشعبي</a>
@@ -373,7 +482,7 @@
     <section class="hero">
         <h1>تاريخ الثعالية في المحاني</h1>
         <p>منصة توثيقية تجمع سيرة الثعالية من عتيبة، منذ الجذور الأولى للجد المؤسس "ثعلي"، مروراً بنزولهم وفتحهم لمنطقة المحاني، وصولاً إلى حاضرهم المزدهر.</p>
-        <a href="#branches" class="hero-btn">استعرض فخوذ الثعالية</a>
+        <a href="#wadi-gallery" class="hero-btn">شاهد الصور</a>
     </section>
 
     <main class="container">
@@ -450,6 +559,80 @@
                     <div class="branch-num">7</div>
                     <div class="branch-info">
                         <h3>المصابيح</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- فقرة 1: صور من وادي المحاني -->
+        <section id="wadi-gallery" style="margin-top: 4rem;">
+            <h2 class="section-title">صور من وادي المحاني</h2>
+            <p class="gallery-intro">
+                لقطات طبيعية من قلب وادي المحاني، توثق جمال الأودية والشعاب وجريان السيول والنخيل تحت الغيوم. اضغط على أي صورة لتكبيرها.
+            </p>
+            <div class="gallery-grid">
+                <div class="gallery-item" onclick="openLightbox('images/wadi-1.jpg', 'ممر طبيعي وسط أشجار وادي المحاني')">
+                    <img src="images/wadi-1.jpg" alt="ممر طبيعي وسط أشجار وادي المحاني">
+                    <div class="gallery-caption">
+                        <h3>دروب الوادي</h3>
+                        <p>طريق حجري تحفه الأشجار تحت سماء غائمة في وادي المحاني.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/wadi-2.jpg', 'جريان المياه في وادي المحاني')">
+                    <img src="images/wadi-2.jpg" alt="جريان المياه في وادي المحاني">
+                    <div class="gallery-caption">
+                        <h3>سيل الوادي</h3>
+                        <p>منظر لتجمع وجريان المياه بمحاذاة الأشجار والضفاف الصخرية.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/wadi-3.jpg', 'إطلالة على النخيل والوادي في المحاني')">
+                    <img src="images/wadi-3.jpg" alt="إطلالة على النخيل والوادي في المحاني">
+                    <div class="gallery-caption">
+                        <h3>النخيل والغيوم</h3>
+                        <p>إطلالة بانورامية على مزارع النخيل والتضاريس المحيطة بالوادي.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- فقرة 2: صور من المحاني -->
+        <section id="mahani-gallery" style="margin-top: 4rem;">
+            <h2 class="section-title">صور من المحاني</h2>
+            <p class="gallery-intro">
+                معالم وشوارع ليلية من مركز المحاني توثق الواجهة الحديثة والمجسمات الوطنية في المنطقة.
+            </p>
+            <div class="gallery-grid four-cols">
+                <div class="gallery-item" onclick="openLightbox('images/mahani-1.jpg', 'لوحات قادة وملوك المملكة في شوارع المحاني')">
+                    <img src="images/mahani-1.jpg" alt="لوحات قادة وملوك المملكة في المحاني">
+                    <div class="gallery-caption">
+                        <h3>جادة القادة</h3>
+                        <p>مجسمات مضيئة لملوك المملكة على امتداد الطريق ليلاً.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/mahani-2.jpg', 'مجسم الحمد لله في المحاني')">
+                    <img src="images/mahani-2.jpg" alt="مجسم الحمد لله في المحاني">
+                    <div class="gallery-caption">
+                        <h3>معلم المحاني</h3>
+                        <p>مجسم وطني مضاء باللون الأخضر يحمل عبارة «الحمد لله».</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/mahani-3.jpg', 'لوحة ALMAHANI المضيئة')">
+                    <img src="images/mahani-3.jpg" alt="لوحة ALMAHANI المضيئة">
+                    <div class="gallery-caption">
+                        <h3>مدخل ALMAHANI</h3>
+                        <p>أحرف مضيئة باسم المحاني تزين أحد ميادين المركز.</p>
+                    </div>
+                </div>
+
+                <div class="gallery-item" onclick="openLightbox('images/mahani-4.jpg', 'لوحة مركز المحاني ليلاً')">
+                    <img src="images/mahani-4.jpg" alt="لوحة مركز المحاني ليلاً">
+                    <div class="gallery-caption">
+                        <h3>مركز المحاني</h3>
+                        <p>لوحة مركز المحاني وسط إضاءات الشارع الرئيسي ليلاً.</p>
                     </div>
                 </div>
             </div>
@@ -533,6 +716,15 @@
         </div>
     </main>
 
+    <!-- نافذة معاينة الصور -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+        <button class="lightbox-close" onclick="closeLightbox(event)">×</button>
+        <div class="lightbox-content">
+            <img id="lightboxImg" src="" alt="">
+            <div class="lightbox-text" id="lightboxCaption"></div>
+        </div>
+    </div>
+
     <footer>
         <p>جميع الحقوق محفوظة &copy; 2026 | أرشيف رقمي لتاريخ الثعالية ومنطقة المحاني</p>
     </footer>
@@ -561,6 +753,19 @@
                     item.style.display = 'none';
                 }
             });
+        }
+
+        function openLightbox(src, caption) {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            lb.classList.add('open');
+        }
+
+        function closeLightbox(event) {
+            if (event.target.id === 'lightbox' || event.target.classList.contains('lightbox-close')) {
+                document.getElementById('lightbox').classList.remove('open');
+            }
         }
     </script>
 </body>
